@@ -1,0 +1,56 @@
+{
+  "name": "loadpulse-studio",
+  "version": "1.0.0",
+  "description": "All-in-one Universal Web UI & Hybrid Load Testing Desktop Application (HTTP, SPA, and Blazor Server)",
+  "main": "dist-electron/electron/main/index.js",
+  "scripts": {
+    "dev": "concurrently -k \"vite\" \"wait-on http://localhost:5173 && tsc -p tsconfig.electron.json && electron .\"",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "build:renderer": "vite build",
+    "build": "npm run build:renderer && npm run build:electron",
+    "start": "npm run build && electron .",
+    "worker": "npm run build:electron && node dist-electron/electron/worker/cli.js",
+    "test:e2e": "npm run build && node tests/e2e-suite.mjs",
+    "package:win": "npm run build && electron-builder --win --dir"
+  },
+  "dependencies": {
+    "lucide-react": "^0.469.0",
+    "playwright": "^1.50.1",
+    "recharts": "^2.15.0",
+    "sql.js": "^1.12.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "@types/ws": "^8.5.13",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.1.2",
+    "electron": "^34.0.0",
+    "electron-builder": "^25.1.8",
+    "postcss": "^8.4.49",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.7",
+    "wait-on": "^8.0.2"
+  },
+  "build": {
+    "appId": "com.loadpulsestudio.app",
+    "productName": "LoadPulse Studio",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis"
+    }
+  }
+}

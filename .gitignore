@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+dist-electron/
+release/
+
+# Local SQLite database & encryption vault
+*.sqlite
+*.sqlite3
+.vault.key
+loadpulse-data/
+
+# Generated load test reports & exports
+reports/
+loadpulse-report-*.html
+web-vitals-*.csv
+*-k6.js
+
+# Logs & environment files
+*.log
+npm-debug.log*
+.env
+.env.*
+!.env.example
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

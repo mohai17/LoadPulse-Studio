@@ -1,0 +1,25 @@
+services:
+  loadpulse-worker-1:
+    build:
+      context: .
+      dockerfile: Dockerfile.worker
+    ports:
+      - "4701:4700"
+    environment:
+      - LOADPULSE_WORKER_TOKEN=change-me
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+  loadpulse-worker-2:
+    build:
+      context: .
+      dockerfile: Dockerfile.worker
+    ports:
+      - "4702:4700"
+    environment:
+      - LOADPULSE_WORKER_TOKEN=change-me
+    deploy:
+      resources:
+        limits:
+          memory: 2G

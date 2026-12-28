@@ -1,0 +1,12 @@
+FROM mcr.microsoft.com/playwright:v1.50.1-noble
+
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --omit=dev
+COPY tsconfig.electron.json ./
+COPY electron ./electron
+COPY src/shared ./src/shared
+RUN npx tsc -p tsconfig.electron.json
+
+EXPOSE 4700
+CMD ["node", "dist-electron/electron/worker/cli.js", "--port", "4700"]
